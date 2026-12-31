@@ -1,0 +1,582 @@
+/* 3D 倾斜镭射闪卡 + 手撕绝密薪资单舞台 */
+.card-3d-wrap {
+  perspective: 1100px;
+  width: 210px;
+  height: 294px;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-3d-wrap.size-lg {
+  width: 270px;
+  height: 378px;
+}
+
+.card-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 14px;
+  transform-style: preserve-3d;
+  transition: transform 0.14s ease-out, box-shadow 0.2s ease;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.card-3d-wrap:hover .card-3d {
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.68), 0 0 22px var(--rarity-glow, rgba(255,255,255,0.2));
+}
+
+/* 稀有度边框与光晕 */
+.card-3d.rarity-N { --rarity-glow: rgba(100, 168, 209, 0.45); border: 2px solid #7ec2e6; }
+.card-3d.rarity-R { --rarity-glow: rgba(86, 194, 136, 0.55); border: 2px solid #56c288; }
+.card-3d.rarity-SR { --rarity-glow: rgba(176, 114, 255, 0.72); border: 2.5px solid #c084fc; }
+.card-3d.rarity-SSR { --rarity-glow: rgba(245, 184, 46, 0.85); border: 3px solid #fbbf24; }
+.card-3d.rarity-UR { --rarity-glow: rgba(255, 79, 216, 0.92); border: 3px solid #f472b6; }
+
+/* 真实 Flow 图片卡面 */
+.card-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 程序化职场 TCG 卡面（与样张风格对齐） */
+.card-proc {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: linear-gradient(155deg, #d7e8f5 0%, #eef5fb 50%, #cde0f0 100%);
+  color: #111827;
+  position: relative;
+}
+
+.card-3d.rarity-R .card-proc {
+  background: linear-gradient(155deg, #b8ebd0 0%, #ecfdf5 50%, #99e2be 100%);
+}
+
+.card-3d.rarity-SR .card-proc {
+  background: linear-gradient(155deg, #d9c4ff 0%, #f5f0ff 48%, #c4b5fd 100%);
+}
+
+.card-3d.rarity-SSR .card-proc {
+  background: linear-gradient(155deg, #f8d477 0%, #fff7d6 45%, #eab308 100%);
+}
+
+.card-3d.rarity-UR .card-proc {
+  background: linear-gradient(135deg, #f472b6 0%, #c084fc 35%, #38bdf8 70%, #facc15 100%);
+}
+
+.card-proc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+}
+
+.card-proc-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-3d-wrap.size-lg .card-proc-name {
+  font-size: 16px;
+}
+
+.card-proc-san {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 900;
+  font-size: 12px;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.card-proc-art {
+  height: 44%;
+  border-radius: 8px;
+  border: 2px solid rgba(15, 23, 42, 0.25);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-size: cover;
+}
+
+.card-proc-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.card-proc-emoji {
+  font-size: 46px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.35));
+}
+
+.card-3d-wrap.size-lg .card-proc-emoji {
+  font-size: 62px;
+}
+
+.card-proc-plaque {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,0.2);
+  transform: rotate(-2deg);
+}
+
+.card-proc-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.82);
+  color: #f8fafc;
+  padding: 2px 7px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.card-proc-body {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 7px;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.card-proc-skill {
+  font-size: 9.5px;
+  line-height: 1.32;
+  color: #1e293b;
+}
+
+.card-3d-wrap.size-lg .card-proc-skill {
+  font-size: 11.5px;
+}
+
+.card-proc-skill strong {
+  color: #0f172a;
+}
+
+.card-proc-ability-tag {
+  display: inline-block;
+  background: linear-gradient(90deg, #b91c1c, #ef4444);
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-right: 3px;
+}
+
+.card-proc-flavor {
+  font-size: 8.5px;
+  color: #475569;
+  font-style: italic;
+  border-top: 1px dashed rgba(15, 23, 42, 0.18);
+  padding-top: 3px;
+  line-height: 1.25;
+}
+
+.card-3d-wrap.size-lg .card-proc-flavor {
+  font-size: 10px;
+}
+
+.card-proc-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: #1e293b;
+  padding: 0 3px;
+}
+
+.rarity-chip {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.card-missing-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 全息镭射反光层 */
+.card-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.55) 0%, transparent 48%),
+    linear-gradient(115deg, transparent 20%, rgba(255, 0, 128, 0.35) 36%, rgba(0, 229, 255, 0.35) 50%, rgba(255, 221, 0, 0.35) 64%, transparent 80%);
+  background-size: 100% 100%, 240% 240%;
+  background-position: center, var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: color-dodge;
+  z-index: 6;
+}
+
+.card-3d-wrap:hover .card-holo {
+  opacity: 0.45;
+}
+
+.card-3d.rarity-SR .card-holo { opacity: 0.22; }
+.card-3d.rarity-SSR .card-holo { opacity: 0.35; }
+.card-3d.rarity-UR .card-holo { opacity: 0.5; }
+
+.card-3d-wrap:hover .card-3d.rarity-SR .card-holo { opacity: 0.65; }
+.card-3d-wrap:hover .card-3d.rarity-SSR .card-holo,
+.card-3d-wrap:hover .card-3d.rarity-UR .card-holo { opacity: 0.92; }
+
+/* 烫金工龄/状态钢印（落在插画区左下角，不遮挡标题与文案） */
+.card-stamp-foil {
+  position: absolute;
+  bottom: 46%;
+  left: 10px;
+  z-index: 8;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #1c1917;
+  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #fde047 75%, #d97706 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.75);
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+
+.card-new-badge {
+  position: absolute;
+  top: 38px;
+  right: 10px;
+  z-index: 9;
+  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(244, 63, 94, 0.6);
+}
+
+/* 未拥有卡剪影 */
+.card-3d.locked {
+  filter: grayscale(1) brightness(0.32);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+.card-locked-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.55);
+  color: #cbd5e1;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* ===== 手撕绝密薪资单开包舞台 ===== */
+.pack-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: radial-gradient(circle at 50% 45%, rgba(25, 34, 58, 0.96), rgba(6, 9, 18, 0.98));
+  backdrop-filter: blur(10px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.pack-stage.open {
+  display: flex;
+}
+
+.tear-envelope-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.tear-envelope {
+  width: 340px;
+  height: 450px;
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #273449 0%, #161e2e 100%);
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+.tear-envelope.theme-gold {
+  background: linear-gradient(155deg, #5e4414 0%, #241907 100%);
+  border-color: rgba(250, 204, 21, 0.65);
+}
+
+.tear-envelope.theme-neon {
+  background: linear-gradient(155deg, #521d6b 0%, #14224a 100%);
+  border-color: rgba(244, 114, 182, 0.65);
+}
+
+.tear-strip {
+  height: 76px;
+  background: rgba(0, 0, 0, 0.34);
+  border-bottom: 3px dashed rgba(255, 255, 255, 0.45);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tear-strip:active {
+  cursor: grabbing;
+}
+
+.tear-progress-glow {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 8px;
+  width: var(--tear-pct, 0%);
+  background: var(--tear-color, #38bdf8);
+  box-shadow: 0 0 22px 6px var(--tear-color, #38bdf8);
+  transition: width 0.04s linear;
+}
+
+.tear-handle {
+  position: absolute;
+  left: calc(var(--tear-pct, 0%) - 18px);
+  bottom: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.tear-hint {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f8fafc;
+  pointer-events: none;
+}
+
+.envelope-body {
+  flex: 1;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.envelope-secret-stamp {
+  border: 2.5px solid #ef4444;
+  color: #f87171;
+  font-weight: 900;
+  font-size: 16px;
+  padding: 4px 14px;
+  border-radius: 6px;
+  transform: rotate(-8deg);
+  letter-spacing: 3px;
+}
+
+.envelope-title {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.envelope-barcode {
+  width: 100%;
+  height: 36px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.6) 0 3px, transparent 3px 6px, rgba(255,255,255,0.4) 6px 8px, transparent 8px 13px);
+  opacity: 0.45;
+  border-radius: 4px;
+}
+
+/* 翻牌结果网格 */
+.reveal-wrap {
+  width: 100%;
+  max-width: 1160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.reveal-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.flip-slot {
+  width: 210px;
+  height: 294px;
+  perspective: 1100px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-slot.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+}
+
+.flip-back {
+  background: radial-gradient(circle at 50% 40%, #2b3a55, #111827);
+  border: 2.5px solid var(--back-border, #64748b);
+  box-shadow: 0 0 22px var(--back-glow, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #e2e8f0;
+  text-align: center;
+  padding: 16px;
+}
+
+.flip-back-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3px solid var(--back-border, #94a3b8);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.flip-front {
+  transform: rotateY(180deg);
+}
+
+.pull-caption {
+  text-align: center;
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 6px;
+  min-height: 16px;
+}
+
+.reveal-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 粒子层 */
+.particle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+}
+
+.spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: sparkFly 0.9s ease-out forwards;
+}
+
+@keyframes sparkFly {
+  0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}

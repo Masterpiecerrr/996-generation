@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>996世代 · 职场宝可梦开包收藏</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/card3d.css" />
+  <link rel="stylesheet" href="./styles/bosskey.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">996</div>
+      <div>
+        <div class="brand-title">996世代 · GENERATION</div>
+        <div class="brand-sub">Phase 1 · 绝密薪资单开包与 3D 闪卡收藏</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="packs">🧧 开包大厅</button>
+      <button class="nav-tab" data-tab="dex">📚 卡牌图鉴</button>
+      <button class="nav-tab" data-tab="settings">💾 存档</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="coin-pill" title="加班费余额">💰 <span id="coinAmount">500</span></div>
+      <button class="btn-work" id="workSubsidyBtn">💼 打卡领加班费</button>
+      <button class="icon-btn" id="soundToggleBtn">🔊 音效开</button>
+      <button class="icon-btn boss-btn" id="bossKeyBtn" title="按空格键(Space)也可瞬间伪装成Excel">📊 老板键 (Space)</button>
+    </div>
+  </header>
+
+  <!-- 现实时间联动横幅 -->
+  <section class="time-banner">
+    <div class="time-banner-left">
+      <span class="time-badge" id="timeBadge">💡 常规工位模式</span>
+      <span class="time-desc" id="timeDesc">加载中...</span>
+    </div>
+    <div class="pity-info">
+      <span>SR+ 保底：<strong id="pitySR">0/10</strong></span>
+      <span>SSR+ 保底：<strong id="pitySSR">0/30</strong></span>
+    </div>
+  </section>
+
+  <!-- 主内容区 -->
+  <main class="main-container">
+    <!-- 视图 1：开包大厅 -->
+    <section class="view-section active" id="view-packs">
+      <div class="pack-grid" id="packGrid"></div>
+      <div class="hint-footer">
+        小提示：随时按键盘 <strong>空格键 (Space)</strong> 可 0.1 秒伪装成可编辑的 Excel 进度甘特图；Phase 2 像素竞技场爬塔将直接读取你在这里解锁的卡牌与钢印！
+      </div>
+    </section>
+
+    <!-- 视图 2：卡牌图鉴 -->
+    <section class="view-section" id="view-dex">
+      <div class="dex-header">
+        <div class="dex-stats" id="dexStats"></div>
+        <div class="filter-bar">
+          <button class="filter-chip active" data-filter-rarity="ALL">全部职级</button>
+          <button class="filter-chip" data-filter-rarity="N">N</button>
+          <button class="filter-chip" data-filter-rarity="R">R</button>
+          <button class="filter-chip" data-filter-rarity="SR">SR</button>
+          <button class="filter-chip" data-filter-rarity="SSR">SSR</button>
+          <button class="filter-chip" data-filter-rarity="UR">UR</button>
+          <span style="width:8px;"></span>
+          <button class="filter-chip active" data-filter-owned="ALL">全部</button>
+          <button class="filter-chip" data-filter-owned="OWNED">已入职</button>
+          <button class="filter-chip" data-filter-owned="LOCKED">未入职</button>
+        </div>
+      </div>
+      <div class="dex-grid" id="dexGrid"></div>
+    </section>
+
+    <!-- 视图 3：存档 -->
+    <section class="view-section" id="view-settings">
+      <div class="settings-panel">
+        <h2 style="font-size:20px; font-weight:900;">💾 本地存档与资产说明</h2>
+        <div class="settings-row">
+          <div>
+            <div style="font-weight:700;">导出 JSON 存档</div>
+            <div style="font-size:12px; color:#94a3b8;">备份你的图鉴、工龄等级、钢印与加班费</div>
+          </div>
+          <button class="btn-secondary" id="exportSaveBtn">导出存档</button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div style="font-weight:700;">导入 JSON 存档</div>
+            <div style="font-size:12px; color:#94a3b8;">从备份文件恢复图鉴与余额</div>
+          </div>
+          <label class="btn-secondary" style="cursor:pointer;">
+            选择文件导入
+            <input type="file" id="importSaveInput" accept=".json" style="display:none;" />
+          </label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div style="font-weight:700; color:#fda4af;">提桶跑路（重置存档）</div>
+            <div style="font-size:12px; color:#94a3b8;">清空本地数据并重新领取 500 初始加班费</div>
+          </div>
+          <button class="btn-secondary" id="resetSaveBtn" style="border-color:rgba(244,63,94,0.5); color:#fda4af;">清空重置</button>
+        </div>
+        <div style="font-size:12px; color:#94a3b8; line-height:1.6;">
+          提示：所有进度自动保存在当前浏览器本地，点击「导出存档」可备份或迁移你的图鉴与余额。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 手撕开包全屏舞台 -->
+  <div class="pack-stage" id="packStage"></div>
+
+  <!-- 3D 大图鉴赏弹窗 -->
+  <div class="modal-backdrop" id="inspectorModal">
+    <div class="inspector-box">
+      <button class="modal-close" id="inspectorCloseBtn">✕</button>
+      <div id="inspectorCardHost" style="display:flex; justify-content:center; align-items:center;"></div>
+      <div class="inspector-info" id="inspectorInfo"></div>
+    </div>
+  </div>
+
+  <!-- 粒子层 & Toast -->
+  <div class="particle-layer" id="particleLayer"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- “活着的”一键老板键伪装层 -->
+  <div class="boss-overlay" id="bossOverlay"></div>
+
+  <!-- 模块化脚本（支持直接双击 file:// 运行，零构建依赖） -->
+  <script defer src="./data/cards.js"></script>
+  <script defer src="./engine/storage.js"></script>
+  <script defer src="./engine/gacha.js"></script>
+  <script defer src="./engine/sfx.js"></script>
+  <script defer src="./ui/cardRenderer.js"></script>
+  <script defer src="./ui/packOpener.js"></script>
+  <script defer src="./ui/bossKey.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

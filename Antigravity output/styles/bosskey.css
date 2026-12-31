@@ -1,0 +1,221 @@
+/* 一键老板键：高仿可编辑 Excel 项目进度甘特图 */
+.boss-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: "Calibri", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  user-select: text;
+}
+
+.boss-overlay.active {
+  display: flex;
+}
+
+.xl-titlebar {
+  background: #217346;
+  color: #ffffff;
+  padding: 6px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.xl-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.xl-ribbon-tabs {
+  background: #217346;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  gap: 2px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.xl-tab {
+  padding: 5px 12px;
+  cursor: default;
+}
+
+.xl-tab.active {
+  background: #f3f2f1;
+  color: #217346;
+  font-weight: 700;
+  border-radius: 3px 3px 0 0;
+}
+
+.xl-toolbar {
+  background: #f3f2f1;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #333;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+
+.xl-formula-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #d4d4d4;
+  height: 28px;
+}
+
+.xl-name-box {
+  width: 68px;
+  text-align: center;
+  border-right: 1px solid #d4d4d4;
+  line-height: 28px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.xl-fx {
+  width: 34px;
+  text-align: center;
+  border-right: 1px solid #d4d4d4;
+  line-height: 28px;
+  font-style: italic;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.xl-formula-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #111827;
+}
+
+.xl-grid-wrap {
+  flex: 1;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.xl-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 980px;
+  table-layout: fixed;
+}
+
+.xl-table th {
+  background: #f3f2f1;
+  border: 1px solid #d4d4d4;
+  color: #4b5563;
+  font-weight: 600;
+  height: 24px;
+  text-align: center;
+  user-select: none;
+}
+
+.xl-table td {
+  border: 1px solid #e1e1e1;
+  height: 26px;
+  padding: 2px 6px;
+  outline: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xl-table td.row-num {
+  background: #f3f2f1;
+  text-align: center;
+  color: #4b5563;
+  font-weight: 600;
+  width: 38px;
+  user-select: none;
+}
+
+.xl-table td:focus {
+  outline: 2px solid #217346;
+  outline-offset: -2px;
+  background: #f0fdf4 !important;
+}
+
+.xl-head-row td:not(.row-num) {
+  background: #d9e1f2;
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+.xl-gantt-done {
+  background: #70ad47 !important;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.xl-gantt-wip {
+  background: #4472c4 !important;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.xl-gantt-risk {
+  background: #ed7d31 !important;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.xl-status-ok { color: #15803d; font-weight: 700; }
+.xl-status-warn { color: #b45309; font-weight: 700; }
+.xl-status-risk { color: #b91c1c; font-weight: 700; }
+
+.xl-footer {
+  background: #f3f2f1;
+  border-top: 1px solid #d4d4d4;
+  padding: 4px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #4b5563;
+}
+
+.xl-sheets {
+  display: flex;
+  gap: 6px;
+}
+
+.xl-sheet-tab {
+  padding: 3px 10px;
+  background: #e5e7eb;
+  border-radius: 3px 3px 0 0;
+}
+
+.xl-sheet-tab.active {
+  background: #ffffff;
+  color: #217346;
+  font-weight: 700;
+  border-bottom: 2px solid #217346;
+}
+
+.xl-exit-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #374151;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+}

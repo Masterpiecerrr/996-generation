@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>996世代 · 后台控制台（仅开发者）</title>
+  <link rel="stylesheet" href="./styles/admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <h1>996世代 · 控制台</h1>
+        <span>Admin Console · 仅内部管理</span>
+      </div>
+      <button class="admin-nav-btn active" data-sec="overview">📊 概览与发布</button>
+      <button class="admin-nav-btn" data-sec="cards">🃏 卡牌素材库</button>
+      <button class="admin-nav-btn" data-sec="rates">🎲 爆率与返现</button>
+      <button class="admin-nav-btn" data-sec="packs">🧧 卡包配置</button>
+      <button class="admin-nav-btn" data-sec="debug">🛠️ 前台调试</button>
+
+      <div class="admin-sidebar-footer">
+        <a class="btn btn-primary" href="./index.html" target="_blank">🎮 打开玩家前台</a>
+        <button class="btn" id="exportCardsJsBtn">📥 导出正式 cards.js</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h2 id="secTitle">📊 概览与发布</h2>
+        <div style="font-size:12px; color:#94a3b8;">改动实时同步到本机玩家前台（<code>index.html</code>）；上线分享前请导出 <code>cards.js</code> 覆盖 <code>data/cards.js</code>。</div>
+      </div>
+
+      <!-- 概览 -->
+      <section class="admin-section active" id="sec-overview">
+        <div class="stat-row" id="overviewStats"></div>
+        <div class="panel">
+          <h3>前后台分离说明（后续爬塔阶段同构）</h3>
+          <div style="font-size:13px; color:#cbd5e1; line-height:1.7;">
+            • <strong>玩家前台（<code>index.html</code>）</strong>：纯游玩界面（开包、图鉴、存档、音效、老板键），上线和分享时玩家只会看到这个页面。<br/>
+            • <strong>管理后台（<code>admin.html</code>）</strong>：你专用的控制台，统一管理真实卡牌素材、职级爆率权重、重复返现、卡包定价、现实时间模拟与测试发币。<br/>
+            • <strong>发布流程</strong>：在后台调好卡牌和爆率后，点左下角 <strong>「导出正式 cards.js」</strong> 替换 <code>Antigravity output/data/cards.js</code>，上线时只上传前台资源即可（可不传 <code>admin.html</code>）。
+          </div>
+        </div>
+      </section>
+
+      <!-- 卡牌素材库 -->
+      <section class="admin-section" id="sec-cards">
+        <div class="panel">
+          <h3>➕ 新增真实卡牌</h3>
+          <form id="addCardForm">
+            <div class="form-grid">
+              <label>ID 编号 <input class="a-input" id="cId" placeholder="如 041" required /></label>
+              <label>系列号 <input class="a-input" id="cNumber" placeholder="如 041/050" /></label>
+              <label>卡牌名称 <input class="a-input" id="cName" placeholder="如 续命冰美式" required /></label>
+              <label>职级
+                <select class="a-select" id="cRarity">
+                  <option value="N">N · 外包/实习</option>
+                  <option value="R">R · 正式工</option>
+                  <option value="SR">SR · 业务骨干</option>
+                  <option value="SSR">SSR · 摸鱼宗师</option>
+                  <option value="UR">UR · 准点传说</option>
+                </select>
+              </label>
+              <label>类型
+                <select class="a-select" id="cCategory">
+                  <option value="pokemon">宝可梦</option>
+                  <option value="item">道具</option>
+                  <option value="field">场地</option>
+                  <option value="event">事件</option>
+                  <option value="trap">陷阱</option>
+                </select>
+              </label>
+              <label>图片相对路径 <input class="a-input" id="cImagePath" placeholder="./assets/cards/041-coffee.jpg" /></label>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap;">
+              <label class="btn" style="cursor:pointer;">
+                🖼️ 选择本地图片预览导入
+                <input type="file" id="cImageFile" accept="image/*" style="display:none;" />
+              </label>
+              <span id="cFileHint" style="font-size:12px; color:#94a3b8;">未选择本地图片</span>
+              <button type="submit" class="btn btn-primary">添加到正式卡池</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">现有卡牌清单</h3>
+            <button class="btn btn-danger" id="resetCardsBtn">↺ 恢复默认 3 张样张</button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>图</th>
+                <th>ID</th>
+                <th>名称</th>
+                <th>职级</th>
+                <th>系列号</th>
+                <th>素材路径</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="cardsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 爆率与返现 -->
+      <section class="admin-section" id="sec-rates">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0;">🎲 各职级抽卡权重与重复返现</h3>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" id="saveRatesBtn">💾 保存爆率配置</button>
+              <button class="btn btn-danger" id="resetConfigBtn">↺ 恢复默认爆率/卡包</button>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>职级</th>
+                <th>展示名称</th>
+                <th>权重值</th>
+                <th>理论占比（全池）</th>
+                <th>重复返现（加班费）</th>
+              </tr>
+            </thead>
+            <tbody id="ratesTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 卡包配置 -->
+      <section class="admin-section" id="sec-packs">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0;">🧧 卡包定价与保底设置</h3>
+            <button class="btn btn-primary" id="savePacksBtn">💾 保存卡包配置</button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>卡包名称</th>
+                <th>价格（加班费）</th>
+                <th>每包张数</th>
+                <th>尾张保底</th>
+                <th>额外钢印概率</th>
+              </tr>
+            </thead>
+            <tbody id="packsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 前台调试 -->
+      <section class="admin-section" id="sec-debug">
+        <div class="panel">
+          <h3>🛠️ 本机测试账号控制</h3>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px;">
+            <span>当前前台加班费：<strong id="dbgCoins" style="color:#f5b82e;">0</strong></span>
+            <button class="btn" id="grant500Btn">+500 测试加班费</button>
+            <button class="btn" id="grant5000Btn">+5000 测试加班费</button>
+            <button class="btn btn-danger" id="resetPlayerSaveBtn">清空玩家存档</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label style="font-size:13px; font-weight:700;">强制模拟前台现实时间卡池：</label>
+            <select class="a-select" id="dbgTimeMode">
+              <option value="auto">🕒 真实系统时间</option>
+              <option value="monday">🌑 模拟：周一怨气池</option>
+              <option value="friday">🌈 模拟：周五摸鱼 UP</option>
+              <option value="normal">💡 模拟：常规工位</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-bar" id="toastBar"></div>
+
+  <script defer src="./data/cards.js"></script>
+  <script defer src="./engine/storage.js"></script>
+  <script defer src="./admin.js"></script>
+</body>
+</html>
