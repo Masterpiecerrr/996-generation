@@ -581,11 +581,22 @@
   100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
 }
 
-/* 移动端竖屏适配：避免翻牌页顶部截断，3 张卡紧凑排布 */
+/* 移动端竖屏适配：避免翻牌页顶部截断，3 张卡紧凑排布且可顺滑滚动 */
 @media (max-width: 640px) {
   .pack-stage {
-    justify-content: flex-start;
-    padding: 20px 12px 36px;
+    justify-content: flex-start !important;
+    align-items: center;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px 12px 48px;
+  }
+
+  .pack-stage.open {
+    display: flex;
+  }
+
+  .tear-envelope-wrap {
+    margin: auto 0;
   }
 
   .tear-envelope {
@@ -595,18 +606,23 @@
 
   .reveal-wrap {
     gap: 14px;
+    width: 100%;
+    padding-bottom: 24px;
   }
 
   .reveal-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
     width: 100%;
   }
 
   .flip-slot,
   .card-3d-wrap:not(.size-lg) {
-    width: calc(50vw - 20px);
+    width: calc(50vw - 20px) !important;
     max-width: 175px;
-    height: calc((50vw - 20px) * 1.4);
+    height: calc((50vw - 20px) * 1.4) !important;
     max-height: 245px;
   }
 
