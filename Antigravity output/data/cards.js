@@ -1,5 +1,5 @@
 /**
- * 《996世代》正式卡牌与数值配置（已部署 34 张真实卡牌，由 tools/deploy_151.py 自动生成）
+ * 《996世代》正式卡牌与数值配置（由 admin.html 控制台导出）
  */
 (function (global) {
   const Gen996 = (global.Gen996 = global.Gen996 || {});
@@ -30,7 +30,7 @@
     "weight": 16,
     "color": "#b072ff",
     "glow": "rgba(176,114,255,0.65)",
-    "refund": 25
+    "refund": 15
   },
   "SSR": {
     "code": "SSR",
@@ -39,7 +39,7 @@
     "weight": 6.5,
     "color": "#f5b82e",
     "glow": "rgba(245,184,46,0.8)",
-    "refund": 50
+    "refund": 20
   },
   "UR": {
     "code": "UR",
@@ -48,7 +48,7 @@
     "weight": 1.5,
     "color": "#ff4fd8",
     "glow": "rgba(255,79,216,0.85)",
-    "refund": 100
+    "refund": 30
   }
 };
   Gen996.ATTRIBUTES = {
@@ -145,20 +145,21 @@
   {
     "id": "salary_slip",
     "name": "绝密薪资单",
-    "subtitle": "标准 5 连绩效卡包 · 保底 R 及以上",
+    "subtitle": "标准 3 连卡包 · 仅从你已导入的真实素材卡池抽取",
     "cost": 100,
-    "cardsPerPack": 5,
-    "guaranteeMin": "R",
+    "cardsPerPack": 3,
+    "guaranteeMin": "N",
     "theme": "classic",
     "sealText": "机密 · 仅限本人拆阅 · 严禁互相打听薪资",
-    "tag": "常规卡池"
+    "tag": "常规卡池",
+    "stampBonusChance": 0
   },
   {
     "id": "headhunter_letter",
     "name": "猎头密信",
-    "subtitle": "高阶 5 连密信 · SR/SSR/UR 概率大幅 UP",
+    "subtitle": "高阶 3 连密信 · SR/SSR/UR 概率大幅 UP",
     "cost": 240,
-    "cardsPerPack": 5,
+    "cardsPerPack": 10,
     "guaranteeMin": "SR",
     "rateMultiplier": {
       "SR": 1.8,
@@ -167,16 +168,17 @@
     },
     "theme": "gold",
     "sealText": "绝密 OFFER · 薪资 Open · 速来聊聊",
-    "tag": "高爆率 UP"
+    "tag": "高爆率 UP",
+    "stampBonusChance": 0
   },
   {
     "id": "kpi_blindbox",
     "name": "周五摸鱼盲盒",
-    "subtitle": "轻量 3 连小包 · 钢印爆率大幅提升",
-    "cost": 65,
-    "cardsPerPack": 3,
+    "subtitle": "轻量单抽小包 · 钢印爆率大幅提升",
+    "cost": 45,
+    "cardsPerPack": 1,
     "guaranteeMin": "N",
-    "stampBonusChance": 0.45,
+    "stampBonusChance": 0.5,
     "theme": "neon",
     "sealText": "摸鱼部特供 · 拆完立刻准备下班",
     "tag": "钢印特化"
