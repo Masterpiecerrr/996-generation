@@ -580,3 +580,50 @@
   0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
   100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
 }
+
+/* 移动端竖屏适配：避免翻牌页顶部截断，3 张卡紧凑排布 */
+@media (max-width: 640px) {
+  .pack-stage {
+    justify-content: flex-start;
+    padding: 20px 12px 36px;
+  }
+
+  .tear-envelope {
+    width: min(300px, 88vw);
+    height: 390px;
+  }
+
+  .reveal-wrap {
+    gap: 14px;
+  }
+
+  .reveal-cards {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .flip-slot,
+  .card-3d-wrap:not(.size-lg) {
+    width: calc(50vw - 20px);
+    max-width: 175px;
+    height: calc((50vw - 20px) * 1.4);
+    max-height: 245px;
+  }
+
+  .pull-caption {
+    font-size: 10px;
+    max-width: 175px;
+  }
+
+  .card-stamp-foil {
+    font-size: 8.5px;
+    padding: 2px 5px;
+    left: 6px;
+  }
+
+  .card-new-badge {
+    font-size: 9px;
+    top: 30px;
+    right: 6px;
+  }
+}
